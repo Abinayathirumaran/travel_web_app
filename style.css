@@ -1,0 +1,180 @@
+.logo_text {
+    color: #FF52A0;
+    letter-spacing: 0.5rem;
+    font-family: "SN Pro", sans-serif;
+}
+
+
+.hero {
+
+    background-image: linear-gradient(rgba(20, 20, 31, 0.5), rgba(20, 20, 31, 0.5)), url('assets/hero_banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+/* Transparent in base state  */
+.transparent-nav {
+    background: rgba(20, 20, 31, 0.35);
+    transition: 0.3s ease;
+}
+
+.navbar .nav-link {
+    color: white;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+.destination_title {
+    position: relative;
+    display: inline-block;
+}
+
+.navbar .nav-link:hover,
+.destination_title:hover {
+    color: #F26076;
+
+}
+
+
+/* create hidden underline using pseudo */
+.navbar .nav-link::after,
+.destination_title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background: #F26076;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+/* animate on hover nav-links */
+.navbar .nav-link:hover::after,
+.destination_title:hover::after {
+    transform: scaleX(1);
+}
+
+.pink_class {
+    color: #F26076;
+}
+
+.destination_item img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.img-wrapper {
+    position: relative;
+}
+
+.overlay_name {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.destination_item:hover .overlay_name {
+    opacity: 1;
+}
+
+.destination_item:hover img {
+    transform: scale(1.03);
+}
+
+/* Feature-card-transition */
+.card {
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+
+}
+
+.contact_wrapper {
+    background: linear-gradient(rgba(20, 20, 31, 0.5), rgba(20, 20, 31, 0.5)), url('assets/flight_img.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.contact_wrapper .form-control {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.contact_wrapper .form-floating label {
+    color: white;
+}
+
+.contact_wrapper .form-floating .form-control:focus~label {
+    color: black;
+}
+
+.border-tops {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 992px) {
+
+    /* When mobile menu is Open the nav background is*/
+    .navbar-collapse.collapsing,
+    .navbar-collapse.show {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        padding: 25px;
+        border-radius: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .navbar .nav-link {
+        color: black;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        background-image: linear-gradient(rgba(20, 20, 31, 0.7), rgba(20, 20, 31, 0.7)), url('assets/mobile_bg.jpg');
+        background-position: center;
+        background-size: cover;
+        align-items: flex-start;
+        padding-bottom: 80px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero .btn {
+        font-size: 0.9rem;
+
+    }
+
+}
